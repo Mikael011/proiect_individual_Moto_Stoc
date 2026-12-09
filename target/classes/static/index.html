@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestiune Depozit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bara-titlu">Gestiune Depozit</header>
+
+<div class="corp">
+    <aside class="meniu">
+        <div class="meniu-titlu">Gestiune depozit</div>
+        <button class="meniu-link activ" data-pagina="pagina-stock-control">Stock Control</button>
+        <button class="meniu-link" data-pagina="pagina-vizualizare">Vizualizare stoc</button>
+    </aside>
+
+    <main class="continut">
+        <div class="taburi">
+            <span class="tab" id="tab-titlu">Stock Control</span>
+        </div>
+
+        <section id="pagina-stock-control" class="pagina">
+            <div class="bara-unelte">
+                <button id="btn-adauga" disabled>Adaugă produs</button>
+                <button id="btn-finalizare" disabled>Finalizare</button>
+                <button id="btn-anulare" disabled>Anulare</button>
+                <span class="separator"></span>
+                <button id="btn-info-existent" disabled>Info – stoc existent</button>
+                <button id="btn-info-adaugat" disabled>Info – adăugat</button>
+                <span class="separator"></span>
+                <button id="btn-goala" class="pericol" disabled>Locație goală</button>
+            </div>
+
+            <div class="bara-scanare">
+                <label for="cod-locatie">Locație:</label>
+                <input id="cod-locatie" type="text" autocomplete="off" placeholder="scanează locația">
+                <button id="btn-deschide" class="principal">Deschide</button>
+            </div>
+
+            <p id="mesaj" class="mesaj ascuns"></p>
+
+            <div class="rezumat">
+                <div class="casuta">
+                    <div class="casuta-titlu">Stoc existent</div>
+                    <div class="casuta-valoare"><span id="existent-coduri">0</span> coduri ·
+                        <span id="existent-cantitate">0</span> buc.</div>
+                </div>
+                <div class="casuta adaugat">
+                    <div class="casuta-titlu">Adăugat acum</div>
+                    <div class="casuta-valoare"><span id="adaugat-randuri">0</span> rânduri ·
+                        <span id="adaugat-cantitate">0</span> buc.</div>
+                </div>
+            </div>
+
+            <div class="titlu-tabel" id="titlu-tabel">Stoc existent</div>
+            <table class="tabel">
+                <thead>
+                <tr><th>Nr.</th><th>Cod produs</th><th>Denumire</th><th class="numar">Cantitate</th></tr>
+                </thead>
+                <tbody id="randuri-locatie"></tbody>
+            </table>
+        </section>
+
+        <section id="pagina-vizualizare" class="pagina ascuns">
+            <div class="bara-unelte">
+                <label for="filtru">Filtru:</label>
+                <input id="filtru" type="text" autocomplete="off" placeholder="locație, cod sau denumire">
+                <button id="btn-reincarca">Reîncarcă</button>
+                <span class="separator"></span>
+                <span id="numar-randuri">0 rânduri</span>
+            </div>
+
+            <table class="tabel">
+                <thead>
+                <tr><th>Locație</th><th>Cod produs</th><th>Denumire</th><th class="numar">Cantitate</th>
+                    <th>Adăugat la</th></tr>
+                </thead>
+                <tbody id="randuri-stoc"></tbody>
+            </table>
+        </section>
+    </main>
+</div>
+
+<footer class="bara-stare">
+    <span id="stare">Gata</span>
+    <span id="locatie-stare">Nicio locație deschisă</span>
+</footer>
+
+<dialog id="dialog-produs">
+    <div class="dialog-titlu">Adaugă produs</div>
+    <div class="dialog-corp">
+        <label for="cod-produs">Cod produs</label>
+        <input id="cod-produs" type="text" autocomplete="off" placeholder="scanează produsul">
+        <p id="denumire-produs" class="denumire"></p>
+        <label for="cantitate">Cantitate</label>
+        <input id="cantitate" type="number" min="1">
+        <p id="eroare-produs" class="eroare-text"></p>
+    </div>
+    <div class="dialog-butoane">
+        <button id="btn-confirma-produs" class="principal">Adaugă</button>
+        <button id="btn-anulare-produs">Anulare</button>
+    </div>
+</dialog>
+
+<dialog id="dialog-confirmare">
+    <div class="dialog-titlu">Confirmare</div>
+    <div class="dialog-corp">
+        <p id="text-confirmare"></p>
+    </div>
+    <div class="dialog-butoane">
+        <button id="btn-da" class="pericol">Da</button>
+        <button id="btn-nu">Nu</button>
+    </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

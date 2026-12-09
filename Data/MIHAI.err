@@ -1,0 +1,9 @@
+2026-12-08T06:02:19.305362Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-12-08T06:02:19.505768Z 0 [System] [MY-010116] [Server] C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe (mysqld 8.4.9) starting as process 19484
+2026-12-08T06:02:19.551530Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-08T06:02:19.801018Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-08T06:02:20.140684Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-12-08T06:02:20.142434Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-12-08T06:02:20.169122Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060
+2026-12-08T06:02:20.169205Z 0 [System] [MY-010931] [Server] C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe: ready for connections. Version: '8.4.9'  socket: ''  port: 3306  MySQL Community Server - GPL.
+2026-12-08T19:56:04.941748Z 11 [Warning] [MY-013360] [Server] Plugin sha256_password reported: ''sha256_password' is deprecated and will be removed in a future release. Please use caching_sha2_password instead'
